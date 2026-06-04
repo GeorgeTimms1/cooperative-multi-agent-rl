@@ -1,0 +1,65 @@
+{
+    "DroneBehavior": {
+        "checkpoints": [
+            {
+                "steps": 7999955,
+                "file_path": "results\\factorial_experiment_20251014_113601\\DroneBehavior\\DroneBehavior-7999955.onnx",
+                "reward": 704.6694291442633,
+                "creation_time": 1760451347.3082893,
+                "auxillary_file_paths": [
+                    "results\\factorial_experiment_20251014_113601\\DroneBehavior\\DroneBehavior-7999955.pt"
+                ]
+            },
+            {
+                "steps": 8499944,
+                "file_path": "results\\factorial_experiment_20251014_113601\\DroneBehavior\\DroneBehavior-8499944.onnx",
+                "reward": null,
+                "creation_time": 1760452194.695107,
+                "auxillary_file_paths": [
+                    "results\\factorial_experiment_20251014_113601\\DroneBehavior\\DroneBehavior-8499944.pt"
+                ]
+            },
+            {
+                "steps": 8999936,
+                "file_path": "results\\factorial_experiment_20251014_113601\\DroneBehavior\\DroneBehavior-8999936.onnx",
+                "reward": null,
+                "creation_time": 1760453036.4233837,
+                "auxillary_file_paths": [
+                    "results\\factorial_experiment_20251014_113601\\DroneBehavior\\DroneBehavior-8999936.pt"
+                ]
+            },
+            {
+                "steps": 9499884,
+                "file_path": "results\\factorial_experiment_20251014_113601\\DroneBehavior\\DroneBehavior-9499884.onnx",
+                "reward": 1951.8679732866585,
+                "creation_time": 1760453876.3518145,
+                "auxillary_file_paths": [
+                    "results\\factorial_experiment_20251014_113601\\DroneBehavior\\DroneBehavior-9499884.pt"
+                ]
+            },
+            {
+                "steps": 9589372,
+                "file_path": "results\\factorial_experiment_20251014_113601\\DroneBehavior\\DroneBehavior-9589372.onnx",
+                "reward": null,
+                "creation_time": 1760454090.3672285,
+                "auxillary_file_paths": [
+                    "results\\factorial_experiment_20251014_113601\\DroneBehavior\\DroneBehavior-9589372.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 9589372,
+            "file_path": "results\\factorial_experiment_20251014_113601\\DroneBehavior.onnx",
+            "reward": null,
+            "creation_time": 1760454090.3672285,
+            "auxillary_file_paths": [
+                "results\\factorial_experiment_20251014_113601\\DroneBehavior\\DroneBehavior-9589372.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.1.0",
+        "torch_version": "2.8.0+cpu"
+    }
+}

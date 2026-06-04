@@ -1,0 +1,32 @@
+behaviors:
+  DroneBehavior:
+    trainer_type: ppo  # Using PPO as base, QMIX logic handled in coordinator
+    hyperparameters:
+      batch_size: 1024        # Increased for more stable updates
+      buffer_size: 20000      # Increased for better replay
+      learning_rate: 3.0e-4   # Reduced for stability
+      beta: 5.0e-3            # Increased for exploration
+      epsilon: 0.2
+      lambd: 0.95
+      num_epoch: 3
+    network_settings:
+      normalize: true
+      hidden_units: 256       # Increased capacity
+      num_layers: 3           # Deeper network
+    reward_signals:
+      extrinsic:
+        gamma: 0.99
+        strength: 1.0
+    max_steps: 200000000      # Increased to 200M to allow full factorial experiment (5,400 episodes)
+    time_horizon: 128         # Longer temporal horizon
+    summary_freq: 5000
+    
+# QMIX specific parameters
+qmix_config:
+  mixing_network_size: 32
+  epsilon_start: 1.0
+  epsilon_end: 0.05
+  epsilon_decay_steps: 100000
+  replay_buffer_size: 10000
+  batch_size: 32
+  gamma: 0.99

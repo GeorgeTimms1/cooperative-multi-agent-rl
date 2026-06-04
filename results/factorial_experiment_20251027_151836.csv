@@ -1,0 +1,2 @@
+Timestamp,Algorithm,Episode,Seed,CommLevel,Environment,EpisodeTime,TargetsFound,TotalTargets,SuccessRate,TotalReward,CoverageEfficiency,DetectionTime,CommOverhead
+2025-10-27 15:18:46,QMIX,0,0,0.00,Static,137.63,3,3,1.0000,7824.77,0.0000,0.00,0.0000

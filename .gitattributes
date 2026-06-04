@@ -1,0 +1,31 @@
+# Auto-detect text files and normalize line endings to LF in the repo
+* text=auto
+
+# Source / text — force LF
+*.cs        text diff=csharp
+*.ps1       text
+*.yaml      text
+*.yml       text
+*.json      text
+*.md        text
+*.txt       text
+*.shader    text
+*.cginc     text
+*.hlsl      text
+*.csv       text
+
+# Unity YAML assets are text but should never be auto-merged line-by-line
+*.unity     -text merge=binary
+*.prefab    -text merge=binary
+*.asset     -text merge=binary
+*.mat       -text merge=binary
+*.meta      -text merge=binary
+*.controller -text merge=binary
+
+# Binary assets
+*.onnx      binary
+*.fbx       binary
+*.obj       binary
+*.png       binary
+*.jpg       binary
+*.ttf       binary

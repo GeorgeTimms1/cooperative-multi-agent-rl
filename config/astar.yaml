@@ -1,0 +1,97 @@
+behaviors:
+  DroneBehavior:
+    trainer_type: ppo  # Using PPO as base, A* logic handled in planner
+    hyperparameters:
+      batch_size: 64
+      buffer_size: 1000
+      learning_rate: 1.0e-3
+      beta: 1.0e-3
+      epsilon: 0.2
+      lambd: 0.95
+      num_epoch: 3
+    network_settings:
+      normalize: true
+      hidden_units: 64
+      num_layers: 2
+    reward_signals:
+      extrinsic:
+        gamma: 0.99
+        strength: 1.0
+    max_steps: 200000000      # Increased to 200M to allow full factorial experiment (5,400 episodes)
+    time_horizon: 32
+    summary_freq: 1000
+    
+# ========================================================================
+# STREAMLINED CENTRALIZED A* CONFIGURATION for SAR Research
+# ========================================================================
+# Robust, efficient A* planner as baseline for QMIX/MADDPG comparison
+# 
+# Core Features:
+# - True A* pathfinding with proper heuristics
+# - Centralized multi-agent task allocation
+# - Coverage tracking for efficiency metrics
+# - Multiple SAR search patterns
+# ========================================================================
+
+astar_config:
+  # === Core A* Settings ===
+  pathfinding_update_interval: 0.5          # How often to replan (seconds)
+                                            # Higher = more efficient, Lower = more responsive
+  
+  replanning_step_interval: 5               # Replan every N simulation steps (per requirements)
+                                            # This ensures replanning every 5 steps as specified
+  
+  pathfinding_grid_size: 2.0                # Grid cell size (meters)
+                                            # Larger = faster but less precise
+  
+  replanning_threshold: 3.0                 # Deviation distance before replanning (meters)
+  
+  max_iterations: 5000                      # Safety limit for A* search
+  
+  # === 3D Navigation ===
+  vertical_movement_cost: 1.2               # Cost multiplier for vertical movement
+                                            # 1.0 = treat all directions equal
+                                            # >1.0 = prefer horizontal movement
+  
+  max_vertical_layers: 10                   # Limit vertical grid layers (memory optimization)
+  
+  # === Centralized Coordination ===
+  enable_centralized_planning: true         # Core feature for research comparison
+                                            # True = full centralized coordination
+                                            # False = decentralized for ablation study
+  
+  min_agent_spacing: 5.0                    # Minimum distance between agent targets (meters)
+                                            # Prevents agents from clustering
+  
+  # === SAR Coverage Tracking ===
+  track_coverage: true                      # Enable coverage tracking (required for metrics)
+  
+  coverage_radius: 5.0                      # Sensor/detection radius (meters)
+                                            # Should match agent observation range
+  
+  search_pattern: SectorBased               # SAR search pattern
+                                            # Options: SectorBased, ParallelSweep, 
+                                            #          ExpandingSquare, SpiralSearch
+
+# ========================================================================
+# RESEARCH NOTES:
+# ========================================================================
+# 1. This is a CENTRALIZED PLANNER with full state information
+#    - Optimal for comparison with distributed QMIX/MADDPG
+#    - Represents upper bound of coordination performance
+# 
+# 2. Key Metrics Enabled:
+#    - Coverage efficiency (via coverage tracking)
+#    - Target detection speed (time to find targets)
+#    - Path optimality (A* guarantees optimal paths)
+# 
+# 3. Fair Comparison Settings:
+#    - coverage_radius should match agent sensor range
+#    - min_agent_spacing should match collision avoidance distance
+#    - Use same search area and target distribution
+# 
+# 4. Ablation Studies:
+#    - Disable enable_centralized_planning for decentralized baseline
+#    - Try different search_patterns for pattern comparison
+#    - Adjust pathfinding_grid_size for resolution vs speed tradeoff
+# ========================================================================

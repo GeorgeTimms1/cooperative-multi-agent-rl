@@ -1,0 +1,72 @@
+# ============================================================
+#  Unity
+# ============================================================
+# Generated/cache folders (fully regenerable on project open)
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# Asset meta data should only be ignored when the corresponding asset is also ignored
+!/[Aa]ssets/**/*.meta
+
+# Auto-generated VS / Rider / Unity solution & project files
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+.vs/
+.vsconfig
+
+# Crash / build reports
+sysinfo.txt
+*.apk
+*.aab
+*.unitypackage
+*.app
+crashlytics-build.properties
+
+# ML-Agents runtime timers (contain local absolute paths)
+/Assets/ML-Agents/Timers/
+
+# ============================================================
+#  Python
+# ============================================================
+venv310/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# ============================================================
+#  Experiment results — curated
+#  Keep: *.csv, *.json, *.yaml, *.onnx, *.log
+#  Drop: heavy PyTorch checkpoints and TensorBoard event files
+# ============================================================
+results/**/*.pt
+results/**/events.out.tfevents.*
+
+# ============================================================
+#  Misc / not part of this project
+# ============================================================
+# Claude Code installer bootstrap, unrelated to this repo
+install.cmd
+.DS_Store
+Thumbs.db
